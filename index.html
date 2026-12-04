@@ -1,481 +1,110 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StudyFlow Pro - پلنر هوشمند</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyFlow Pro | پلنر هوشمند</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 :root{--bg:#f4f6fb;--card:#fff;--text:#20283b;--muted:#758096;--line:#e7eaf1;--primary:#6658d3;--soft:#efedff;--green:#169b75;--red:#d94b65;--shadow:0 5px 25px #20283b0b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.app{display:flex;min-height:100vh}
-aside{width:245px;background:#fff;border-left:1px solid var(--line);padding:24px 16px;position:fixed;right:0;top:0;bottom:0;overflow:auto;z-index:5}
-.brand{font-size:21px;font-weight:800;color:var(--primary);padding:8px 12px 25px}
-nav button{display:block;width:100%;border:0;background:none;text-align:right;padding:12px 14px;border-radius:12px;margin:4px 0;color:var(--muted)}
-nav button.active,nav button:hover{background:var(--soft);color:var(--primary);font-weight:700}
-main{margin-right:245px;width:calc(100% - 245px);padding:30px;max-width:1500px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:12px;flex-wrap:wrap}
-h1{font-size:25px;margin:0}
-h2{font-size:18px;margin:0 0 16px}
-h3{font-size:15px}
-.small,.muted{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
-.stat{font-size:27px;font-weight:800;margin-top:8px}
-.stat-label{font-size:13px;color:var(--muted)}
-.panel{display:none}
-.panel.active{display:block}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.field{margin-bottom:13px;flex:1;min-width:150px}
-label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--primary)}
-textarea{min-height:75px}
-.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--soft);color:var(--primary);font-weight:700}
-.primary{background:var(--primary);color:white}
-.danger{background:#fff0f2;color:var(--red)}
-.green{background:#e8f7f1;color:var(--green)}
-.progress{height:8px;background:#eceef4;border-radius:10px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:var(--primary);border-radius:10px}
-.subject{border:1px solid var(--line);border-radius:13px;padding:15px;margin:10px 0}
-.subject-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.pill{font-size:11px;padding:4px 9px;border-radius:20px;background:var(--soft);color:var(--primary)}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.actions button{font-size:12px;padding:6px 11px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:11px 8px;text-align:right;border-bottom:1px solid var(--line)}
-th{color:var(--muted)}
-.empty{text-align:center;padding:25px;color:var(--muted)}
-.review{border-right:4px solid var(--primary);padding:12px 15px;margin:12px 0;background:#f8f7ff;border-radius:9px}
-.review.late{border-color:var(--red);background:#fff6f7}
-.review.done{border-color:var(--green);background:#f1faf6}
-.plan-item{border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0;background:white}
-.page-range{font-size:20px;font-weight:800;color:var(--primary);margin:7px 0}
-.day-checks{display:flex;flex-wrap:wrap;gap:8px}
-.day-check{display:flex;align-items:center;gap:4px;background:#f5f5fa;padding:6px 9px;border-radius:9px;font-size:12px}
-.day-check input{width:auto}
-.notice{padding:12px;border-radius:10px;background:#fff8e9;color:#85621a;font-size:12px;margin:10px 0}
-.today-highlight{border:2px solid var(--primary);background:#fbfaff}
-.schedule-day{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:start;padding:12px;border-bottom:1px solid var(--line)}
-.schedule-day:last-child{border-bottom:0}
-.schedule-date{font-weight:700}
-.schedule-subject{padding:8px 10px;background:#f7f6ff;border-radius:9px;margin:5px 0}
-.schedule-subject b{color:var(--primary)}
-.week-title{background:#f2f1fb;padding:9px 12px;border-radius:9px;margin-top:14px;font-weight:700}
-.bottom{display:none}
-@media(max-width:850px){
- aside{display:none}
- main{margin:0;width:100%;padding:18px 14px 90px}
- .grid{grid-template-columns:repeat(2,1fr)}
- .bottom{display:flex;position:fixed;bottom:0;right:0;left:0;background:white;border-top:1px solid var(--line);z-index:8;justify-content:space-around;padding:7px 2px}
- .bottom button{border:0;background:none;font-size:10px;color:var(--muted);padding:7px 2px}
- .bottom button.active{color:var(--primary);font-weight:bold}
- .schedule-day{grid-template-columns:1fr;gap:4px}
-}
-@media(max-width:420px){.grid{gap:8px}.card{padding:14px}.stat{font-size:22px}}
-</style>
-</head>
-<body>
-<div class="app">
-<aside>
-<div class="brand">✦ StudyFlow Pro</div>
-<nav>
-<button class="active" data-page="dashboard">⌂ داشبورد</button>
-<button data-page="planner">◷ برنامه روزانه هوشمند</button>
-<button data-page="subjects">▤ درس‌ها و منابع</button>
-<button data-page="study">✎ ثبت مطالعه</button>
-<button data-page="reviews">↻ مرکز مرور</button>
-<button data-page="history">◷ تاریخچه مطالعه</button>
-<button data-page="exams">♧ آزمون‌ها</button>
-<button data-page="words">文 دفتر لغات</button>
-<button data-page="calendar">▦ تقویم</button>
-<button data-page="settings">⚙ تنظیمات و پشتیبان</button>
-</nav>
-</aside>
-<main>
-<header>
-<div><h1 id="pageTitle">داشبورد مطالعاتی</h1><div class="small" id="todayText"></div></div>
-<button class="btn" onclick="exportData()">↓ پشتیبان‌گیری</button>
-</header>
-
-<section class="panel active" id="dashboard">
-<div class="grid">
-<div class="card"><div class="stat-label">کل صفحات منابع فعال</div><div class="stat" id="totalPages">۰</div></div>
-<div class="card"><div class="stat-label">صفحات خوانده‌شده یکتا</div><div class="stat" id="readPages">۰</div></div>
-<div class="card"><div class="stat-label">صفحات باقی‌مانده</div><div class="stat" id="leftPages">۰</div></div>
-<div class="card"><div class="stat-label">درصد پیشرفت</div><div class="stat" id="percent">۰٪</div></div>
-</div>
-<div class="card">
-<h2>برنامه امروز من</h2>
-<p class="small">برنامه از اولین روز مطالعه شروع می‌شود و با ثبت مطالعه دوباره محاسبه خواهد شد.</p>
-<div id="dashboardPlan"></div>
-<button class="btn primary" onclick="showPage('planner')">مشاهده برنامه کامل</button>
-</div>
-<div class="card"><h2>پیشرفت درس‌ها</h2><div id="dashboardSubjects"></div></div>
-<div class="card"><h2>کارهای امروز</h2><div id="todayTasks"></div></div>
-<div class="card"><h2>آخرین فعالیت‌ها</h2><div id="recent"></div></div>
-</section>
-
-<section class="panel" id="planner">
-<div class="card">
-<h2>برنامه‌ریز هوشمند مطالعه</h2>
-<p class="small">برای هر درس تاریخ پایان را انتخاب کن. برنامه بلافاصله ذخیره می‌شود و صفحات باقی‌مانده از امروز تا آن تاریخ، به ترتیب روزها تقسیم می‌شوند.</p>
-<div class="notice">روزهای هفته از شنبه محاسبه می‌شوند. روزهای استراحت در برنامه صفحه ندارند. برای هر روز تعداد و بازه صفحات مشخص می‌شود.</div>
-<div id="plannerSubjects"></div>
-</div>
-<div class="card"><h2>برنامه امروز</h2><div id="fullTodayPlan"></div></div>
-<div class="card">
-<h2>برنامه کامل تا تاریخ پایان</h2>
-<p class="small">برنامه همه درس‌های دارای مهلت ذخیره‌شده، روزبه‌روز.</p>
-<div id="allSchedule"></div>
-</div>
-</section>
-
-<section class="panel" id="subjects">
-<div class="card">
-<h2>افزودن یا ویرایش درس</h2>
-<form id="subjectForm">
-<input type="hidden" id="subjectId">
-<div class="row">
-<div class="field"><label>نام درس یا منبع</label><input id="subjectName" required placeholder="مثلاً بیوشیمی"></div>
-<div class="field"><label>تعداد صفحات</label><input id="subjectPages" type="number" min="1" required placeholder="مثلاً ۳۰۴"></div>
-</div>
-<div class="row"><button class="btn primary" id="subjectSave">＋ افزودن درس</button><button type="button" class="btn" onclick="resetSubjectForm()">انصراف</button></div>
-</form>
-</div>
-<div class="card"><h2>درس‌های فعال</h2><div id="activeSubjects"></div></div>
-<div class="card"><h2>درس‌های آرشیوشده</h2><div id="archivedSubjects"></div></div>
-</section>
-
-<section class="panel" id="study">
-<div class="card">
-<h2>ثبت مطالعه جدید</h2>
-<form id="studyForm">
-<div class="row">
-<div class="field"><label>درس</label><select id="studySubject" required></select></div>
-<div class="field"><label>تاریخ مطالعه</label><input id="studyDate" type="date" required></div>
-</div>
-<div class="row">
-<div class="field"><label>عنوان فصل یا مبحث</label><input id="studyTopic" placeholder="نام فصل یا مبحث"></div>
-<div class="field"><label>مدت مطالعه (دقیقه، اختیاری)</label><input id="studyDuration" type="number" min="0" placeholder="مثلاً ۹۰"></div>
-</div>
-<div class="row">
-<div class="field"><label>صفحه شروع</label><input id="studyFrom" type="number" min="1" required></div>
-<div class="field"><label>صفحه پایان</label><input id="studyTo" type="number" min="1" required></div>
-</div>
-<div class="field"><label>میزان تسلط اولیه</label><select id="studyMastery"><option value="good">خوب</option><option value="medium">متوسط</option><option value="weak">ضعیف</option></select></div>
-<div class="field"><label>یادداشت</label><textarea id="studyNote" placeholder="نکات مهم یا اشکالات"></textarea></div>
-<button class="btn primary">ثبت مطالعه و ساخت مرورهای خودکار</button>
-</form>
-</div>
-</section>
-
-<section class="panel" id="reviews">
-<div class="card"><h2>مرورهای امروز و عقب‌افتاده</h2><div id="dueReviews"></div></div>
-<div class="card"><h2>مرورهای آینده</h2><div id="futureReviews"></div></div>
-</section>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}aside{width:245px;background:#fff;border-left:1px solid var(--line);padding:22px 15px;position:fixed;right:0;top:0;bottom:0;overflow:auto;z-index:5}.brand{font-size:21px;font-weight:800;color:var(--primary);padding:8px 12px 22px}nav button{display:block;width:100%;border:0;background:none;text-align:right;padding:11px 13px;border-radius:12px;margin:4px 0;color:var(--muted)}nav button.active,nav button:hover{background:var(--soft);color:var(--primary);font-weight:700}
+main{margin-right:245px;width:calc(100% - 245px);padding:28px;max-width:1550px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px;flex-wrap:wrap}h1{font-size:24px;margin:0}h2{font-size:18px;margin:0 0 15px}.small,.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:19px;margin-bottom:15px;box-shadow:var(--shadow)}.stat{font-size:26px;font-weight:800;margin-top:8px}.stat-label{font-size:13px;color:var(--muted)}.panel{display:none}.panel.active{display:block}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{margin-bottom:12px;flex:1;min-width:145px}label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);outline:none}textarea{min-height:72px}input:focus,select:focus,textarea:focus{border-color:var(--primary)}
+.btn{border:0;border-radius:10px;padding:9px 14px;background:var(--soft);color:var(--primary);font-weight:700}.primary{background:var(--primary);color:white}.danger{background:#fff0f2;color:var(--red)}.green{background:#e8f7f1;color:var(--green)}.progress{height:8px;background:#eceef4;border-radius:10px;overflow:hidden;margin:9px 0}.progress div{height:100%;background:var(--primary)}.subject,.plan-item{border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0;background:white}.subject-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.pill{font-size:11px;padding:4px 9px;border-radius:20px;background:var(--soft);color:var(--primary)}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:12px;padding:6px 10px}.empty{text-align:center;padding:22px;color:var(--muted)}.notice{padding:11px;border-radius:10px;background:#fff8e9;color:#85621a;font-size:12px;margin:10px 0}.page-range{font-size:19px;font-weight:800;color:var(--primary);margin:7px 0}.day-checks{display:flex;flex-wrap:wrap;gap:7px}.day-check{display:flex;align-items:center;gap:4px;background:#f5f5fa;padding:6px 9px;border-radius:9px;font-size:12px}.day-check input{width:auto}.today-highlight{border:2px solid var(--primary);background:#fbfaff}.schedule-day{display:grid;grid-template-columns:125px 1fr;gap:12px;padding:12px;border-bottom:1px solid var(--line)}.schedule-subject{padding:9px;background:#f7f6ff;border-radius:9px;margin:5px 0}.schedule-subject b{color:var(--primary)}.week-title{background:#f2f1fb;padding:9px 12px;border-radius:9px;margin-top:14px;font-weight:700}.review{border-right:4px solid var(--primary);padding:12px 14px;margin:10px 0;background:#f8f7ff;border-radius:9px}.review.late{border-color:var(--red);background:#fff6f7}.review.done{border-color:var(--green);background:#f1faf6}.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.cal-cell{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px;min-height:100px;cursor:pointer}.cal-cell.selected{border:2px solid var(--primary);background:#fbfaff}.cal-cell.today{box-shadow:inset 0 0 0 1px var(--primary)}.cal-cell.out{opacity:.42}.cal-num{font-weight:800;font-size:13px}.cal-dot{font-size:10px;color:var(--primary);margin-top:5px;line-height:1.6}.week-day{background:#f5f5fa;border-radius:8px;text-align:center;padding:7px 2px;font-size:11px;color:var(--muted)}.session-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:13px;border-radius:12px;background:#f1faf6;border:1px solid #ccebdd;margin:12px 0}.session-live{color:var(--green);font-weight:800}.bottom{display:none}
+@media(max-width:850px){aside{display:none}main{margin:0;width:100%;padding:17px 13px 90px}.grid{grid-template-columns:repeat(2,1fr)}.bottom{display:flex;position:fixed;bottom:0;right:0;left:0;background:white;border-top:1px solid var(--line);z-index:8;justify-content:space-around;padding:6px 2px}.bottom button{border:0;background:none;font-size:10px;color:var(--muted);padding:6px 2px}.bottom button.active{color:var(--primary);font-weight:bold}.schedule-day{grid-template-columns:1fr;gap:4px}.cal-cell{min-height:75px;padding:5px}.cal-dot{font-size:9px}}
+@media(max-width:420px){.grid{gap:8px}.card{padding:13px}.stat{font-size:21px}.calendar-grid{gap:4px}}
+</style></head>
+<body><div class="app">
+<aside><div class="brand">✦ StudyFlow Pro</div><nav>
+<button class="active" data-page="dashboard">⌂ داشبورد</button><button data-page="planner">◷ برنامه‌ریزی</button><button data-page="subjects">▤ درس‌ها و منابع</button><button data-page="study">✎ اتاق مطالعه</button><button data-page="reviews">↻ مرکز مرور</button><button data-page="history">◷ تاریخچه</button><button data-page="exams">♧ آزمون‌ها</button><button data-page="words">文 دفتر لغات</button><button data-page="calendar">▦ تقویم هفتگی و ماهانه</button><button data-page="settings">⚙ تنظیمات و پشتیبان</button></nav></aside>
+<main><header><div><h1 id="pageTitle">داشبورد مطالعاتی</h1><div class="small" id="todayText"></div></div><button class="btn" onclick="exportData()">↓ پشتیبان‌گیری</button></header>
+<section class="panel active" id="dashboard"><div class="grid">
+<div class="card"><div class="stat-label">کل صفحات منابع فعال</div><div class="stat" id="totalPages">۰</div></div><div class="card"><div class="stat-label">صفحات خوانده‌شده یکتا</div><div class="stat" id="readPages">۰</div></div><div class="card"><div class="stat-label">صفحات باقی‌مانده</div><div class="stat" id="leftPages">۰</div></div><div class="card"><div class="stat-label">درصد پیشرفت</div><div class="stat" id="percent">۰٪</div></div></div>
+<div class="card"><h2>جلسه مطالعه</h2><div id="sessionDashboard"></div><button class="btn primary" onclick="showPage('study')">رفتن به اتاق مطالعه</button></div>
+<div class="card"><h2>برنامه امروز</h2><div id="dashboardPlan"></div><button class="btn" onclick="showPage('planner')">مشاهده برنامه کامل</button></div><div class="card"><h2>پیشرفت درس‌ها</h2><div id="dashboardSubjects"></div></div><div class="card"><h2>کارهای امروز</h2><div id="todayTasks"></div></div><div class="card"><h2>آخرین فعالیت‌ها</h2><div id="recent"></div></div></section>
+<section class="panel" id="planner"><div class="card"><h2>برنامه‌ریز منعطف</h2><p class="small">صفحات خوانده‌نشده بین روزهای آینده توزیع می‌شوند. روزهای استراحت قابل تنظیم‌اند و با ثبت مطالعه، برنامه دوباره محاسبه می‌شود.</p><div class="notice">جبران ترکیبی: ابتدا ظرفیت آزاد روزهای نزدیک استفاده می‌شود؛ اگر حجم روزانه از سقف منطقی بیشتر شود، باقی‌مانده در روزهای بعد پخش خواهد شد.</div><div id="plannerSubjects"></div></div><div class="card"><h2>برنامه امروز</h2><div id="fullTodayPlan"></div></div><div class="card"><h2>برنامه روزبه‌روز</h2><div class="row"><div class="field"><label>نمایش از تاریخ</label><input id="scheduleStart" type="date" onchange="renderAllSchedule()"></div><div class="field"><label>تعداد روزهای نمایش</label><select id="scheduleSpan" onchange="renderAllSchedule()"><option value="14">۱۴ روز</option><option value="30" selected>۳۰ روز</option><option value="60">۶۰ روز</option><option value="180">۶ ماه</option></select></div></div><div id="allSchedule"></div></div></section>
+<section class="panel" id="subjects"><div class="card"><h2>افزودن یا ویرایش درس</h2><form id="subjectForm"><input type="hidden" id="subjectId"><div class="row"><div class="field"><label>نام درس</label><input id="subjectName" required></div><div class="field"><label>تعداد صفحات</label><input id="subjectPages" type="number" min="1" required></div></div><button class="btn primary" id="subjectSave">＋ افزودن درس</button> <button type="button" class="btn" onclick="resetSubjectForm()">انصراف</button></form></div><div class="card"><h2>درس‌های فعال</h2><div id="activeSubjects"></div></div><div class="card"><h2>درس‌های آرشیوشده</h2><div id="archivedSubjects"></div></div></section>
+<section class="panel" id="study"><div class="card"><h2>اتاق مطالعه</h2><p class="small">جلسه با عبور از نیمه‌شب بسته نمی‌شود. پایان جلسه فقط با انتخاب خودت ثبت می‌شود.</p><div id="sessionControls"></div><form id="studyForm"><div class="row"><div class="field"><label>درس</label><select id="studySubject" required></select></div><div class="field"><label>تاریخ واقعی ثبت</label><input id="studyDate" type="date" required></div></div><div class="row"><div class="field"><label>عنوان فصل یا مبحث (برای ادغام مرورها یکسان وارد شود)</label><input id="studyTopic" placeholder="مثلاً متابولیسم کربوهیدرات"></div><div class="field"><label>مدت مطالعه به دقیقه</label><input id="studyDuration" type="number" min="0"></div></div><div class="row"><div class="field"><label>صفحه شروع</label><input id="studyFrom" type="number" min="1" required></div><div class="field"><label>صفحه پایان</label><input id="studyTo" type="number" min="1" required></div></div><div class="field"><label>تسلط اولیه</label><select id="studyMastery"><option value="good">خوب</option><option value="medium">متوسط</option><option value="weak">ضعیف</option></select></div><div class="field"><label>یادداشت</label><textarea id="studyNote"></textarea></div><button class="btn primary">ثبت مطالعه</button></form></div><div class="card"><h2>ثبت‌های همین جلسه</h2><div id="sessionStudies"></div></div></section>
+<section class="panel" id="reviews"><div class="card"><h2>مرورهای امروز و عقب‌افتاده</h2><div id="dueReviews"></div></div><div class="card"><h2>مرورهای آینده</h2><div id="futureReviews"></div></div></section>
 <section class="panel" id="history"><div class="card"><h2>تاریخچه مطالعه</h2><div id="historyList"></div></div></section>
-
-<section class="panel" id="exams">
-<div class="card">
-<h2>ثبت آزمون</h2>
-<form id="examForm">
-<div class="row"><div class="field"><label>نام آزمون</label><input id="examName" required placeholder="مثلاً آزمون جامع"></div><div class="field"><label>تاریخ</label><input id="examDate" type="date" required></div></div>
-<div class="row"><div class="field"><label>درصد یا نمره</label><input id="examScore" placeholder="مثلاً ۶۵٪"></div><div class="field"><label>تعداد سؤال</label><input id="examCount" type="number" min="0"></div></div>
-<div class="field"><label>تحلیل آزمون و نقاط ضعف</label><textarea id="examNote"></textarea></div>
-<button class="btn primary">ثبت آزمون</button>
-</form>
-</div>
-<div class="card"><h2>آزمون‌های ثبت‌شده</h2><div id="examList"></div></div>
-</section>
-
-<section class="panel" id="words">
-<div class="card">
-<h2>دفتر لغات تخصصی</h2>
-<form id="wordForm">
-<div class="row"><div class="field"><label>واژه</label><input id="wordTerm" required></div><div class="field"><label>معنی</label><input id="wordMeaning" required></div></div>
-<div class="field"><label>مثال یا توضیح</label><input id="wordNote"></div>
-<button class="btn primary">＋ ثبت واژه</button>
-</form>
-</div>
-<div class="card"><h2>واژه‌های من</h2><div id="wordList"></div></div>
-</section>
-
-<section class="panel" id="calendar"><div class="card"><h2>تقویم فعالیت‌ها</h2><div id="calendarContent"></div></div></section>
-
-<section class="panel" id="settings">
-<div class="card">
-<h2>تنظیم فاصله مرورها</h2>
-<p class="small">فاصله‌ها به روز بعد از ثبت مطالعه محاسبه می‌شوند.</p>
-<div class="field"><label>فاصله‌ها (روز، با کاما جدا کن)</label><input id="intervalInput" placeholder="1,3,7,14,30"></div>
-<button class="btn primary" onclick="saveIntervals()">ذخیره فاصله‌ها</button>
-</div>
-<div class="card">
-<h2>پشتیبان‌گیری و بازیابی</h2>
-<p class="small">اطلاعات روی همین مرورگر ذخیره می‌شوند. مرتب فایل پشتیبان بگیر.</p>
-<div class="row">
-<button class="btn primary" onclick="exportData()">دانلود فایل پشتیبان JSON</button>
-<label class="btn">بازیابی فایل JSON<input type="file" accept=".json,application/json" onchange="importData(event)" hidden></label>
-</div>
-<button class="btn danger" style="margin-top:15px" onclick="clearData()">پاک‌کردن تمام اطلاعات</button>
-</div>
-<div class="card"><h2>درباره پلنر</h2><p class="small">StudyFlow Pro · ذخیره‌سازی محلی · برنامه‌ریزی بر اساس مهلت پایان درس</p></div>
-</section>
-</main>
-</div>
-
-<div class="bottom">
-<button class="active" data-page="dashboard">⌂<br>خانه</button>
-<button data-page="planner">◷<br>برنامه</button>
-<button data-page="subjects">▤<br>درس‌ها</button>
-<button data-page="study">✎<br>مطالعه</button>
-<button data-page="reviews">↻<br>مرور</button>
-<button data-page="settings">⚙<br>تنظیمات</button>
-</div>
-
+<section class="panel" id="exams"><div class="card"><h2>ثبت آزمون</h2><form id="examForm"><div class="row"><div class="field"><label>نام آزمون</label><input id="examName" required></div><div class="field"><label>تاریخ</label><input id="examDate" type="date" required></div></div><div class="row"><div class="field"><label>درصد یا نمره</label><input id="examScore"></div><div class="field"><label>تعداد سؤال</label><input id="examCount" type="number" min="0"></div></div><div class="field"><label>تحلیل آزمون</label><textarea id="examNote"></textarea></div><button class="btn primary">ثبت آزمون</button></form></div><div class="card"><h2>آزمون‌های ثبت‌شده</h2><div id="examList"></div></div></section>
+<section class="panel" id="words"><div class="card"><h2>دفتر لغات</h2><form id="wordForm"><div class="row"><div class="field"><label>واژه</label><input id="wordTerm" required></div><div class="field"><label>معنی</label><input id="wordMeaning" required></div></div><div class="field"><label>مثال یا توضیح</label><input id="wordNote"></div><button class="btn primary">ثبت واژه</button></form></div><div class="card"><h2>واژه‌های من</h2><div id="wordList"></div></div></section>
+<section class="panel" id="calendar"><div class="card"><h2>تقویم برنامه و فعالیت</h2><div class="calendar-head"><div class="row"><button class="btn" onclick="moveCalendar(-1)">→ قبلی</button><button class="btn" onclick="calendarToday()">امروز</button><button class="btn" onclick="moveCalendar(1)">بعدی ←</button></div><select id="calendarMode" style="width:auto" onchange="renderCalendar()"><option value="week">نمای هفتگی</option><option value="month" selected>نمای ماهانه</option></select></div><div id="calendarTitle" style="font-weight:800;margin:10px 0"></div><div id="calendarContent"></div></div><div class="card"><h2 id="selectedDateTitle">جزئیات روز انتخاب‌شده</h2><div id="selectedDateContent"></div></div></section>
+<section class="panel" id="settings"><div class="card"><h2>فاصله مرورها</h2><div class="field"><label>فاصله‌ها به روز، با کاما</label><input id="intervalInput" placeholder="1,3,7,14,30"></div><button class="btn primary" onclick="saveIntervals()">ذخیره فاصله‌ها</button></div><div class="card"><h2>پشتیبان‌گیری و بازیابی</h2><p class="small">اطلاعات در همین مرورگر ذخیره می‌شوند. پیش از جایگزینی نسخه پشتیبان بگیر.</p><button class="btn primary" onclick="exportData()">دانلود پشتیبان JSON</button> <label class="btn">بازیابی JSON<input type="file" accept=".json,application/json" onchange="importData(event)" hidden></label><button class="btn danger" style="margin-top:14px" onclick="clearData()">پاک‌کردن همه اطلاعات</button></div><div class="card"><h2>درباره پلنر</h2><p class="small">StudyFlow Pro · ذخیره‌سازی محلی · جلسه مطالعه ادامه‌دار · جبران منعطف</p></div></section>
+</main></div>
+<div class="bottom"><button class="active" data-page="dashboard">⌂<br>خانه</button><button data-page="planner">◷<br>برنامه</button><button data-page="subjects">▤<br>درس‌ها</button><button data-page="study">✎<br>مطالعه</button><button data-page="reviews">↻<br>مرور</button><button data-page="calendar">▦<br>تقویم</button></div>
 <script>
-const $=id=>document.getElementById(id);
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const fa=n=>Number(n||0).toLocaleString('fa-IR');
-const id=()=>Math.random().toString(36).slice(2,11)+Date.now().toString(36);
+const $=id=>document.getElementById(id), KEY='studyflow-pro-full';
+const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const fa=n=>Number(n||0).toLocaleString('fa-IR'), id=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DEFAULT=[
-{id:'bio',name:'بیوشیمی',pages:304},
-{id:'phys',name:'فیزیولوژی',pages:474},
-{id:'anat',name:'آناتومی',pages:452},
-{id:'micro',name:'میکروب‌شناسی',pages:477},
-{id:'immune',name:'ایمنی‌شناسی',pages:291},
-{id:'histo',name:'بافت‌شناسی',pages:270},
-{id:'gen',name:'ژنتیک',pages:191},
-{id:'emb',name:'جنین‌شناسی',pages:121}
-];
-function fresh(){return {subjects:structuredClone(DEFAULT),intervals:[1,3,7,14,30],studies:[],reviews:[],exams:[],words:[]}}
-let db;
-try{db=JSON.parse(localStorage.getItem('studyflow-pro-full'))||fresh()}catch(e){db=fresh()}
-db.subjects=db.subjects.map(s=>({...s,restDays:s.restDays||[],deadline:s.deadline||''}));
-function save(){localStorage.setItem('studyflow-pro-full',JSON.stringify(db));render()}
-function subject(sid){return db.subjects.find(s=>s.id===sid)}
-function active(){return db.subjects.filter(s=>!s.archived)}
-function pageSet(sid){
-const set=new Set();
-db.studies.filter(x=>x.subject===sid).forEach(x=>{for(let p=Math.max(1,x.from);p<=x.to;p++)set.add(p)});
-return set
-}
-function stats(s){const read=pageSet(s.id).size;return {read,left:Math.max(0,s.pages-read),pct:s.pages?Math.min(100,Math.round(read/s.pages*100)):0}}
-function dateAdd(d,n){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`}
+const DEFAULT=[{id:'bio',name:'بیوشیمی',pages:304},{id:'phys',name:'فیزیولوژی',pages:474},{id:'anat',name:'آناتومی',pages:452},{id:'micro',name:'میکروب‌شناسی',pages:477},{id:'immune',name:'ایمنی‌شناسی',pages:291},{id:'histo',name:'بافت‌شناسی',pages:270},{id:'gen',name:'ژنتیک',pages:191},{id:'emb',name:'جنین‌شناسی',pages:121}];
+function fresh(){return {subjects:structuredClone(DEFAULT),intervals:[1,3,7,14,30],studies:[],reviews:[],exams:[],words:[],session:null,calendarCursor:today(),selectedDate:today()}}
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){db=fresh()}
+db={...fresh(),...db};db.subjects=(Array.isArray(db.subjects)?db.subjects:DEFAULT).map(s=>({...s,restDays:s.restDays||[],deadline:s.deadline||'',archived:!!s.archived}));['studies','reviews','exams','words','intervals'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=fresh()[k]});
+db.studies=db.studies.map(x=>({...x,sessionId:x.sessionId||'legacy-'+(x.date||'unknown')}));
+db.reviews=db.reviews.map(r=>({...r,studyIds:r.studyIds||(r.studyId?[r.studyId]:[])}));
+function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+function save(){persist();render()}
+function subject(sid){return db.subjects.find(s=>s.id===sid)}function active(){return db.subjects.filter(s=>!s.archived)}
+function pageSet(sid){let set=new Set();db.studies.filter(x=>x.subject===sid).forEach(x=>{for(let p=Math.max(1,x.from);p<=x.to;p++)set.add(p)});return set}
+function stats(s){let read=pageSet(s.id).size;return {read,left:Math.max(0,s.pages-read),pct:s.pages?Math.min(100,Math.round(read/s.pages*100)):0}}
+function dateAdd(d,n){let x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`}
+function dateDiff(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000)}
 function dayNumber(d){return (new Date(d+'T12:00:00').getDay()+1)%7}
-const dayNames=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
-const shortDays=['ش','ی','د','س','چ','پ','ج'];
-
-function showPage(p){
-document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===p));
-document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
-const titles={dashboard:'داشبورد مطالعاتی',planner:'برنامه روزانه هوشمند',subjects:'مدیریت درس‌ها و منابع',study:'ثبت مطالعه',reviews:'مرکز مرور',history:'تاریخچه مطالعه',exams:'آزمون‌ها',words:'دفتر لغات',calendar:'تقویم فعالیت‌ها',settings:'تنظیمات'};
-$('pageTitle').textContent=titles[p]||'StudyFlow'
-}
+const dayNames=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'],shortDays=['ش','ی','د','س','چ','پ','ج'];
+function showPage(p){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));let t={dashboard:'داشبورد مطالعاتی',planner:'برنامه‌ریزی هوشمند',subjects:'درس‌ها و منابع',study:'اتاق مطالعه',reviews:'مرکز مرور',history:'تاریخچه مطالعه',exams:'آزمون‌ها',words:'دفتر لغات',calendar:'تقویم هفتگی و ماهانه',settings:'تنظیمات'};$('pageTitle').textContent=t[p]||'StudyFlow';if(p==='calendar')renderCalendar()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-
 function resetSubjectForm(){$('subjectForm').reset();$('subjectId').value='';$('subjectSave').textContent='＋ افزودن درس'}
-function editSubject(sid){const s=subject(sid);if(!s)return;$('subjectId').value=s.id;$('subjectName').value=s.name;$('subjectPages').value=s.pages;$('subjectSave').textContent='ذخیره تغییرات';$('subjectName').scrollIntoView({behavior:'smooth'})}
-$('subjectForm').addEventListener('submit',e=>{
-e.preventDefault();
-const sid=$('subjectId').value,name=$('subjectName').value.trim(),pages=Number($('subjectPages').value);
-if(!name||!Number.isInteger(pages)||pages<1)return alert('نام و تعداد صفحات معتبر وارد کن.');
-if(sid){const s=subject(sid);if(!s)return;const max=Math.max(0,...db.studies.filter(x=>x.subject===sid).map(x=>x.to));if(pages<max)return alert('تعداد صفحات نمی‌تواند کمتر از آخرین صفحه ثبت‌شده ('+max+') باشد.');s.name=name;s.pages=pages}
-else db.subjects.push({id:id(),name,pages,archived:false,deadline:'',restDays:[]});
-resetSubjectForm();save()
-});
-function archiveSubject(sid){if(!confirm('درس آرشیو شود؟ سابقه مطالعه و مرورها حفظ خواهند شد.'))return;const s=subject(sid);if(s)s.archived=true;save()}
-function restoreSubject(sid){const s=subject(sid);if(s)s.archived=false;save()}
-function deleteSubject(sid){const s=subject(sid);if(!s)return;if(!confirm('حذف دائمی '+s.name+'؟ سوابق مطالعه و مرورهای وابسته نیز حذف می‌شوند.'))return;db.subjects=db.subjects.filter(x=>x.id!==sid);db.studies=db.studies.filter(x=>x.subject!==sid);db.reviews=db.reviews.filter(x=>x.subject!==sid);save()}
-
-function renderSubjects(){
-function card(s){const p=stats(s);return `<div class="subject"><div class="subject-top"><b>${esc(s.name)}</b><span class="pill">${fa(p.pct)}٪</span></div><div class="small">${fa(p.read)} از ${fa(s.pages)} صفحه · باقی‌مانده ${fa(p.left)}</div><div class="progress"><div style="width:${p.pct}%"></div></div><div class="actions"><button class="btn" onclick="editSubject('${s.id}')">ویرایش</button>${s.archived?`<button class="btn green" onclick="restoreSubject('${s.id}')">فعال‌سازی</button>`:`<button class="btn" onclick="archiveSubject('${s.id}')">آرشیو</button>`}<button class="btn danger" onclick="deleteSubject('${s.id}')">حذف دائمی</button></div></div>`}
-$('activeSubjects').innerHTML=active().map(card).join('')||'<div class="empty">هنوز درسی اضافه نشده است.</div>';
-$('archivedSubjects').innerHTML=db.subjects.filter(s=>s.archived).map(card).join('')||'<div class="empty">درس آرشیوشده‌ای وجود ندارد.</div>'
-}
-
-function buildSchedule(s){
-const remaining=[],read=pageSet(s.id);
-for(let p=1;p<=s.pages;p++)if(!read.has(p))remaining.push(p);
-if(!s.deadline)return {remaining,days:[],map:{},error:'تاریخ پایان را انتخاب کن تا برنامه ساخته شود.'};
-if(s.deadline<today())return {remaining,days:[],map:{},error:'تاریخ پایان گذشته است. یک تاریخ امروز یا آینده انتخاب کن.'};
-const rest=new Set((s.restDays||[]).map(Number)),days=[];
-for(let d=today();d<=s.deadline;d=dateAdd(d,1))if(!rest.has(dayNumber(d)))days.push(d);
-if(!remaining.length)return {remaining,days,map:{},error:'این درس کامل شده است.'};
-if(!days.length)return {remaining,days,map:{},error:'با روزهای استراحت انتخاب‌شده، روز مطالعه‌ای باقی نمانده است.'};
-const map={};let cursor=0;
-const base=Math.floor(remaining.length/days.length),extra=remaining.length%days.length;
-days.forEach((d,i)=>{
-const count=base+(i<extra?1:0);
-map[d]=remaining.slice(cursor,cursor+count);
-cursor+=count
-});
-return {remaining,days,map,error:''}
-}
-
-function ranges(nums){
-if(!nums.length)return [];
-const out=[];let a=nums[0],b=nums[0];
-for(let i=1;i<nums.length;i++){
-if(nums[i]===b+1)b=nums[i];
-else{out.push(a===b?fa(a):fa(a)+' تا '+fa(b));a=b=nums[i]}
-}
-out.push(a===b?fa(a):fa(a)+' تا '+fa(b));
-return out
-}
-function pageDescription(nums){return nums.length?ranges(nums).map(x=>'صفحات '+x).join('، '):'استراحت / بدون صفحات جدید'}
-
-function savePlan(sid){
-const s=subject(sid);if(!s)return;
-const dateInput=$('deadline-'+sid);
-s.deadline=dateInput.value;
-s.restDays=Array.from(document.querySelectorAll('[data-rest="'+sid+'"]:checked')).map(x=>Number(x.value));
-save();
-const message=s.deadline?'برنامه '+s.name+' ذخیره شد. برنامه امروز و تمام روزهای آینده محاسبه شد.':'تاریخ پایان پاک شد.';
-setTimeout(()=>alert(message),20)
-}
-function autoSavePlan(sid){
-const s=subject(sid);if(!s)return;
-s.deadline=$('deadline-'+sid).value;
-s.restDays=Array.from(document.querySelectorAll('[data-rest="'+sid+'"]:checked')).map(x=>Number(x.value));
-localStorage.setItem('studyflow-pro-full',JSON.stringify(db));
-renderPlanner();renderDashboard()
-}
-
-function renderPlanner(){
-$('plannerSubjects').innerHTML=active().map(s=>{
-const p=stats(s),schedule=buildSchedule(s);
-const checks=shortDays.map((d,i)=>`<label class="day-check"><input type="checkbox" data-rest="${s.id}" value="${i}" ${(s.restDays||[]).includes(i)?'checked':''} onchange="autoSavePlan('${s.id}')">${d}</label>`).join('');
-let status='';
-if(!s.deadline)status='<div class="notice">تاریخ پایان را انتخاب کن؛ برنامه به‌صورت خودکار ساخته و ذخیره می‌شود.</div>';
-else if(schedule.error)status=`<div class="notice">${esc(schedule.error)} · ${fa(p.left)} صفحه باقی‌مانده</div>`;
-else{const count=schedule.days.length,avg=count?Math.ceil(p.left/count):0;status=`<div class="small">روزهای مطالعه: ${fa(count)} · میانگین لازم: ${fa(avg)} صفحه در روز · تاریخ پایان: ${esc(s.deadline)}</div>`}
-return `<div class="subject"><div class="subject-top"><b>${esc(s.name)}</b><span class="pill">${fa(p.left)} صفحه باقی‌مانده</span></div><div class="row" style="margin-top:12px"><div class="field"><label>تاریخ پایان این درس</label><input type="date" id="deadline-${s.id}" value="${s.deadline||''}" min="${today()}" onchange="autoSavePlan('${s.id}')"></div></div><label>روزهای استراحت این درس (از شنبه)</label><div class="day-checks">${checks}</div>${status}<div class="actions"><button class="btn primary" onclick="savePlan('${s.id}')">ذخیره / محاسبه مجدد برنامه</button></div></div>`
-}).join('')||'<div class="empty">ابتدا یک درس اضافه کن.</div>';
-renderTodayPlan();renderAllSchedule()
-}
-
-function planMarkup(s,pages,date){
-return `<div class="plan-item ${date===today()?'today-highlight':''}"><div class="subject-top"><b>${esc(s.name)}</b><span class="pill">${fa(pages.length)} صفحه</span></div><div class="page-range">${pageDescription(pages)}</div><div class="small">${date===today()?'برنامه امروز':'تاریخ: '+date}</div>${pages.length?`<div class="actions"><button class="btn primary" onclick="quickStudy('${s.id}',${pages[0]},${pages[pages.length-1]})">ثبت این بخش به‌عنوان مطالعه</button></div>`:''}</div>`
-}
-function renderTodayPlan(){
-let html='';
-active().forEach(s=>{
-const p=stats(s);if(!s.deadline||!p.left)return;
-const schedule=buildSchedule(s);
-if(schedule.error){html+=`<div class="plan-item"><b>${esc(s.name)}</b><div class="notice">${esc(schedule.error)}</div></div>`;return}
-const pages=schedule.map[today()]||[];
-if(pages.length)html+=planMarkup(s,pages,today())
-});
-const empty='<div class="empty">برای امروز صفحه‌ای برنامه‌ریزی نشده است. تاریخ پایان درس را انتخاب کن؛ اگر امروز روز استراحت باشد یا درس تمام شده باشد، صفحه‌ای نمایش داده نمی‌شود.</div>';
-$('fullTodayPlan').innerHTML=html||empty;
-$('dashboardPlan').innerHTML=html||empty
-}
-
-function renderAllSchedule(){
-const schedules=active().map(s=>({s,plan:buildSchedule(s)})).filter(x=>x.s.deadline&&x.plan.days.length);
-if(!schedules.length){$('allSchedule').innerHTML='<div class="empty">هنوز برنامه‌ای ثبت نشده است. تاریخ پایان حداقل یک درس را انتخاب کن.</div>';return}
-const dates=[...new Set(schedules.flatMap(x=>x.plan.days))].sort();let html='';
-dates.forEach((d,i)=>{
-if(i===0||dayNumber(d)===0)html+=`<div class="week-title">هفته برنامه‌ریزی · ${esc(d)}</div>`;
-const items=schedules.map(({s,plan})=>({s,pages:plan.map[d]||[]})).filter(x=>x.pages.length);
-html+=`<div class="schedule-day"><div class="schedule-date">${dayNames[dayNumber(d)]}<div class="small">${esc(d)} ${d===today()?'· امروز':''}</div></div><div>${items.length?items.map(x=>`<div class="schedule-subject"><b>${esc(x.s.name)}</b> · ${fa(x.pages.length)} صفحه<br>${pageDescription(x.pages)}<div class="actions"><button class="btn" onclick="quickStudy('${x.s.id}',${x.pages[0]},${x.pages[x.pages.length-1]})">ثبت مطالعه</button></div></div>`).join(''):'<span class="small">بدون برنامه مطالعه</span>'}</div></div>`
-});
-$('allSchedule').innerHTML=html
-}
-
-function quickStudy(sid,from,to){$('studySubject').value=sid;$('studyFrom').value=from;$('studyTo').value=to;$('studyDate').value=today();$('studyTopic').value='مطالعه طبق برنامه روزانه';showPage('study')}
-function fillSelects(){const opts=active().map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');$('studySubject').innerHTML=opts||'<option value="">ابتدا یک درس اضافه کن</option>'}
-
-$('studyForm').addEventListener('submit',e=>{
-e.preventDefault();
-const sid=$('studySubject').value,s=subject(sid),from=Number($('studyFrom').value),to=Number($('studyTo').value);
-if(!s||s.archived)return alert('یک درس فعال انتخاب کن.');
-if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to<from||to>s.pages)return alert('بازه صفحات معتبر نیست. صفحات باید بین ۱ تا '+s.pages+' باشند.');
-const study={id:id(),subject:sid,date:$('studyDate').value,topic:$('studyTopic').value.trim(),from,to,duration:Number($('studyDuration').value)||0,mastery:$('studyMastery').value,note:$('studyNote').value.trim()};
-db.studies.unshift(study);
-db.intervals.forEach(days=>db.reviews.push({id:id(),studyId:study.id,subject:sid,date:dateAdd(study.date,days),days,status:'pending'}));
-$('studyForm').reset();$('studyDate').value=today();save();
-alert('مطالعه ثبت شد؛ صفحات خوانده‌شده از برنامه باقی‌مانده حذف و برنامه روزهای آینده دوباره محاسبه شد.')
-});
-
-function finishReview(rid){
-const r=db.reviews.find(x=>x.id===rid);if(!r)return;
-const choice=prompt('میزان تسلط پس از مرور را وارد کن:\n1 = خوب\n2 = متوسط\n3 = فراموش کرده‌ام','1');
-if(!choice)return;
-const map={'1':'good','2':'medium','3':'weak'};
-if(!map[choice])return alert('عدد ۱، ۲ یا ۳ وارد کن.');
-r.status='done';r.mastery=map[choice];r.completed=today();
-if(choice!=='1')db.reviews.push({id:id(),studyId:r.studyId,subject:r.subject,date:dateAdd(today(),choice==='2'?2:1),days:choice==='2'?2:1,status:'pending',extra:true});
-save()
-}
-function renderReviews(){
-const pending=db.reviews.filter(r=>r.status==='pending');
-const due=pending.filter(r=>r.date<=today()).sort((a,b)=>a.date.localeCompare(b.date));
-const future=pending.filter(r=>r.date>today()).sort((a,b)=>a.date.localeCompare(b.date));
-function item(r){const s=subject(r.subject),st=db.studies.find(x=>x.id===r.studyId);return `<div class="review ${r.date<today()?'late':''}"><b>${esc(s?.name||'درس حذف‌شده')}</b> · ${esc(st?.topic||'مرور مطالب')}<div class="small">${fa(st?.from||0)} تا ${fa(st?.to||0)} · ${r.date} ${r.extra?'· مرور تکمیلی':''}</div><div class="actions"><button class="btn green" onclick="finishReview('${r.id}')">ثبت انجام مرور</button></div></div>`}
-$('dueReviews').innerHTML=due.map(item).join('')||'<div class="empty">مرور عقب‌افتاده یا مربوط به امروز نداری 🎉</div>';
-$('futureReviews').innerHTML=future.map(item).join('')||'<div class="empty">مرور آینده‌ای ثبت نشده است.</div>'
-}
+function editSubject(sid){let s=subject(sid);if(!s)return;$('subjectId').value=s.id;$('subjectName').value=s.name;$('subjectPages').value=s.pages;showPage('subjects')}
+$('subjectForm').addEventListener('submit',e=>{e.preventDefault();let sid=$('subjectId').value,name=$('subjectName').value.trim(),pages=+$('subjectPages').value;if(!name||!Number.isInteger(pages)||pages<1)return alert('نام و تعداد صفحات معتبر وارد کن.');if(sid){let s=subject(sid),max=Math.max(0,...db.studies.filter(x=>x.subject===sid).map(x=>x.to));if(pages<max)return alert('تعداد صفحات از صفحه ثبت‌شده کمتر است.');s.name=name;s.pages=pages}else db.subjects.push({id:id(),name,pages,archived:false,deadline:'',restDays:[]});resetSubjectForm();save()});
+function archiveSubject(sid){if(confirm('درس آرشیو شود؟ سابقه باقی می‌ماند.')){subject(sid).archived=true;save()}}
+function restoreSubject(sid){subject(sid).archived=false;save()}
+function deleteSubject(sid){let s=subject(sid);if(!s||!confirm('درس و سوابق وابسته برای همیشه حذف شوند؟'))return;db.subjects=db.subjects.filter(x=>x.id!==sid);db.studies=db.studies.filter(x=>x.subject!==sid);db.reviews=db.reviews.filter(x=>x.subject!==sid);save()}
+function renderSubjects(){let card=s=>{let p=stats(s);return `<div class="subject"><div class="subject-top"><b>${esc(s.name)}</b><span class="pill">${fa(p.pct)}٪</span></div><div class="small">${fa(p.read)} از ${fa(s.pages)} · باقی‌مانده ${fa(p.left)}</div><div class="progress"><div style="width:${p.pct}%"></div></div><div class="actions"><button class="btn" onclick="editSubject('${s.id}')">ویرایش</button>${s.archived?`<button class="btn green" onclick="restoreSubject('${s.id}')">فعال‌سازی</button>`:`<button class="btn" onclick="archiveSubject('${s.id}')">آرشیو</button>`}<button class="btn danger" onclick="deleteSubject('${s.id}')">حذف دائمی</button></div></div>`};$('activeSubjects').innerHTML=active().map(card).join('')||'<div class="empty">درسی وجود ندارد.</div>';$('archivedSubjects').innerHTML=db.subjects.filter(s=>s.archived).map(card).join('')||'<div class="empty">موردی نیست.</div>'}
+function buildSchedule(s){let read=pageSet(s.id),remaining=[];for(let p=1;p<=s.pages;p++)if(!read.has(p))remaining.push(p);if(!s.deadline)return {remaining,days:[],map:{},error:'تاریخ پایان را انتخاب کن.'};if(s.deadline<today())return {remaining,days:[],map:{},error:'تاریخ پایان گذشته است.'};let rest=new Set(s.restDays.map(Number)),days=[];for(let d=today();d<=s.deadline;d=dateAdd(d,1))if(!rest.has(dayNumber(d)))days.push(d);if(!remaining.length)return {remaining,days,map:{},error:'این درس کامل شده است.'};if(!days.length)return {remaining,days,map:{},error:'روز مطالعه‌ای باقی نمانده است.'};
+// توزیع منعطف: حجم پایه در روزهای مجاز، با سقف نرم؛ باقی‌مانده به روزهای بعد پخش می‌شود.
+let map={},cursor=0,base=Math.max(1,Math.ceil(remaining.length/days.length));let softCap=Math.max(base,Math.ceil(base*1.35));let loads=days.map(()=>base);let excess=Math.max(0,remaining.length-base*days.length);for(let i=0;i<days.length&&excess>0;i++){let add=Math.min(excess,Math.max(0,softCap-loads[i]));loads[i]+=add;excess-=add}for(let i=0;i<days.length;i++){let count=loads[i];map[days[i]]=remaining.slice(cursor,cursor+count);cursor+=count}if(cursor<remaining.length){let last=days[days.length-1];map[last]=[...(map[last]||[]),...remaining.slice(cursor)]}return {remaining,days,map,error:''}}
+function ranges(nums){if(!nums.length)return [];let out=[],a=nums[0],b=nums[0];for(let i=1;i<nums.length;i++){if(nums[i]===b+1)b=nums[i];else{out.push(a===b?fa(a):fa(a)+' تا '+fa(b));a=b=nums[i]}}out.push(a===b?fa(a):fa(a)+' تا '+fa(b));return out}
+function pageDescription(nums){return nums.length?ranges(nums).map(x=>'صفحات '+x).join('، '):'بدون صفحه جدید'}
+function savePlan(sid){let s=subject(sid);s.deadline=$('deadline-'+sid).value;s.restDays=[...document.querySelectorAll('[data-rest="'+sid+'"]:checked')].map(x=>+x.value);save();alert('برنامه ذخیره و محاسبه شد.')}
+function autoSavePlan(sid){let s=subject(sid);s.deadline=$('deadline-'+sid).value;s.restDays=[...document.querySelectorAll('[data-rest="'+sid+'"]:checked')].map(x=>+x.value);persist();renderPlanner();renderDashboard()}
+function renderPlanner(){$('plannerSubjects').innerHTML=active().map(s=>{let p=stats(s),sc=buildSchedule(s),checks=shortDays.map((d,i)=>`<label class="day-check"><input type="checkbox" data-rest="${s.id}" value="${i}" ${s.restDays.includes(i)?'checked':''} onchange="autoSavePlan('${s.id}')">${d}</label>`).join('');return `<div class="subject"><div class="subject-top"><b>${esc(s.name)}</b><span class="pill">${fa(p.left)} صفحه باقی‌مانده</span></div><div class="field" style="margin-top:10px"><label>مهلت پایان</label><input id="deadline-${s.id}" type="date" min="${today()}" value="${s.deadline}" onchange="autoSavePlan('${s.id}')"></div><label>روزهای استراحت</label><div class="day-checks">${checks}</div><div class="small" style="margin-top:9px">${sc.error?esc(sc.error):'روزهای مطالعه: '+fa(sc.days.length)+' · میانگین تقریبی: '+fa(sc.days.length?Math.ceil(p.left/sc.days.length):0)+' صفحه'}</div><div class="actions"><button class="btn primary" onclick="savePlan('${s.id}')">ذخیره و محاسبه</button></div></div>`}).join('')||'<div class="empty">ابتدا درس اضافه کن.</div>';renderTodayPlan();renderAllSchedule()}
+function planMarkup(s,pages,date){return `<div class="plan-item ${date===today()?'today-highlight':''}"><div class="subject-top"><b>${esc(s.name)}</b><span class="pill">${fa(pages.length)} صفحه</span></div><div class="page-range">${pageDescription(pages)}</div><div class="small">${date===today()?'امروز':date}</div><div class="actions"><button class="btn primary" onclick="quickStudy('${s.id}',${pages[0]},${pages[pages.length-1]},'${date}')">ثبت مطالعه این بخش</button></div></div>`}
+function renderTodayPlan(){let html='';active().forEach(s=>{let sc=buildSchedule(s),p=sc.map[today()]||[];if(p.length)html+=planMarkup(s,p,today())});let msg=html||'<div class="empty">برای امروز برنامه صفحه‌ای وجود ندارد. تاریخ پایان و روزهای استراحت درس‌ها را بررسی کن.</div>';$('fullTodayPlan').innerHTML=msg;$('dashboardPlan').innerHTML=msg}
+function renderAllSchedule(){if(!$('allSchedule'))return;let start=$('scheduleStart').value||today(),span=+$('scheduleSpan').value||30,scs=active().map(s=>({s,plan:buildSchedule(s)})).filter(x=>x.s.deadline&&x.plan.days.length),html='';for(let i=0;i<span;i++){let d=dateAdd(start,i),items=scs.map(({s,plan})=>({s,p:plan.map[d]||[]})).filter(x=>x.p.length);html+=`<div class="schedule-day"><div><b>${dayNames[dayNumber(d)]}</b><div class="small">${d}${d===today()?' · امروز':''}</div></div><div>${items.length?items.map(x=>`<div class="schedule-subject"><b>${esc(x.s.name)}</b> · ${fa(x.p.length)} صفحه<br>${pageDescription(x.p)}<div class="actions"><button class="btn" onclick="quickStudy('${x.s.id}',${x.p[0]},${x.p[x.p.length-1]},'${d}')">ثبت مطالعه</button></div></div>`).join(''):'<span class="small">برنامه مطالعه‌ای ثبت نشده</span>'}</div></div>`}$('allSchedule').innerHTML=html||'<div class="empty">برنامه‌ای برای نمایش نیست.</div>'}
+function quickStudy(sid,from,to,date){$('studySubject').value=sid;$('studyFrom').value=from;$('studyTo').value=to;$('studyDate').value=date||today();$('studyTopic').value='مطالعه طبق برنامه';showPage('study')}
+function fillSelects(){$('studySubject').innerHTML=active().map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')||'<option value="">ابتدا درس اضافه کن</option>'}
+function startSession(){if(db.session?.active)return;db.session={id:id(),active:true,startedAt:new Date().toISOString(),anchorDate:today()};persist();renderSession()}
+function endSession(){if(!db.session?.active)return;if(!confirm('جلسه مطالعه را پایان می‌دهی؟'))return;db.session.active=false;db.session.endedAt=new Date().toISOString();persist();renderSession();renderDashboard()}
+function elapsed(){if(!db.session?.active)return '';let mins=Math.floor((Date.now()-new Date(db.session.startedAt).getTime())/60000);return fa(Math.floor(mins/60))+' ساعت و '+fa(mins%60)+' دقیقه'}
+function renderSession(){let s=db.session,box=s?.active?`<div class="session-banner"><div><div class="session-live">● جلسه فعال است</div><div class="small">شروع: ${new Date(s.startedAt).toLocaleString('fa-IR')} · مدت: ${elapsed()}</div><div class="small">این جلسه حتی پس از نیمه‌شب باز می‌ماند.</div></div><button class="btn danger" onclick="endSession()">پایان جلسه</button></div>`:`<div class="session-banner"><div><b>جلسه‌ای فعال نیست</b><div class="small">برای ثبت چند نوبت مطالعه در یک بازه، جلسه را شروع کن.</div></div><button class="btn primary" onclick="startSession()">شروع جلسه مطالعه</button></div>`;$('sessionControls').innerHTML=box;$('sessionDashboard').innerHTML=box;$('sessionStudies').innerHTML=db.studies.filter(x=>x.sessionId===s?.id).map(x=>`<div class="subject">${esc(subject(x.subject)?.name||'درس')} · ${x.date} · صفحات ${fa(x.from)} تا ${fa(x.to)}</div>`).join('')||'<div class="empty">هنوز ثبتی در این جلسه انجام نشده است.</div>'}
+function normTopic(t){return (t||'مطالعه بدون عنوان').trim().toLocaleLowerCase('fa')}
+function addOrMergeReview(study,days){let due=dateAdd(study.reviewAnchor,days),topic=normTopic(study.topic);let old=db.reviews.find(r=>r.status==='pending'&&!r.extra&&r.subject===study.subject&&r.date===due&&r.sessionId===study.sessionId&&normTopic(r.topic)===topic&&r.days===days);if(old){old.studyIds=[...new Set([...(old.studyIds||[]),study.id])]}else db.reviews.push({id:id(),studyId:study.id,studyIds:[study.id],subject:study.subject,topic:study.topic,sessionId:study.sessionId,date:due,days,status:'pending'})}
+$('studyForm').addEventListener('submit',e=>{e.preventDefault();let sid=$('studySubject').value,s=subject(sid),from=+$('studyFrom').value,to=+$('studyTo').value,date=$('studyDate').value;if(!s||s.archived)return alert('درس فعال انتخاب کن.');if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to<from||to>s.pages)return alert('بازه صفحات معتبر نیست.');let sessionId=db.session?.active?db.session.id:'independent-'+id(),anchor=db.session?.active?db.session.anchorDate:date;let st={id:id(),subject:sid,date,topic:$('studyTopic').value.trim(),from,to,duration:+$('studyDuration').value||0,mastery:$('studyMastery').value,note:$('studyNote').value.trim(),sessionId,reviewAnchor:anchor};db.studies.unshift(st);db.intervals.forEach(days=>addOrMergeReview(st,days));$('studyForm').reset();$('studyDate').value=today();save();alert('مطالعه ثبت شد. برنامه آینده و مرورهای مربوط به همین جلسه به‌روزرسانی شدند.')});
+function reviewStudies(r){return (r.studyIds||[r.studyId]).map(sid=>db.studies.find(x=>x.id===sid)).filter(Boolean)}
+function finishReview(rid){let r=db.reviews.find(x=>x.id===rid);if(!r)return;let choice=prompt('تسلط پس از مرور:\n۱ = خوب\n۲ = متوسط\n۳ = ضعیف','1');if(!choice)return;let map={'1':'good','2':'medium','3':'weak'};if(!map[choice])return alert('۱، ۲ یا ۳ وارد کن.');r.status='done';r.mastery=map[choice];r.completed=today();if(choice!=='1')db.reviews.push({id:id(),studyId:r.studyId,studyIds:r.studyIds||[r.studyId],subject:r.subject,topic:r.topic,sessionId:r.sessionId,date:dateAdd(today(),choice==='2'?2:1),days:choice==='2'?2:1,status:'pending',extra:true});save()}
+function renderReviews(){let pending=db.reviews.filter(r=>r.status==='pending'),due=pending.filter(r=>r.date<=today()).sort((a,b)=>a.date.localeCompare(b.date)),future=pending.filter(r=>r.date>today()).sort((a,b)=>a.date.localeCompare(b.date));function item(r){let sts=reviewStudies(r),pages=sts.map(x=>`${fa(x.from)} تا ${fa(x.to)}`).join('، ');return `<div class="review ${r.date<today()?'late':''}"><b>${esc(subject(r.subject)?.name||'درس حذف‌شده')}</b> · ${esc(r.topic||sts[0]?.topic||'مرور مطالب')}<div class="small">${pages} · ${r.date} · ${fa(sts.length)} نوبت مطالعه${r.extra?' · تکمیلی':''}</div><div class="actions"><button class="btn green" onclick="finishReview('${r.id}')">ثبت انجام مرور</button></div></div>`}$('dueReviews').innerHTML=due.map(item).join('')||'<div class="empty">مرور سررسیدشده‌ای نداری 🎉</div>';$('futureReviews').innerHTML=future.map(item).join('')||'<div class="empty">مرور آینده‌ای ثبت نشده است.</div>'}
 function masteryLabel(m){return ({good:'خوب',medium:'متوسط',weak:'ضعیف'})[m]||'ثبت‌نشده'}
-function renderHistory(){
-$('historyList').innerHTML=db.studies.map(st=>`<div class="subject"><div class="subject-top"><b>${esc(subject(st.subject)?.name||'درس حذف‌شده')}</b><span class="pill">${st.date}</span></div><div>${esc(st.topic||'بدون عنوان')} · صفحات ${fa(st.from)} تا ${fa(st.to)}</div><div class="small">مدت: ${fa(st.duration)} دقیقه · تسلط: ${masteryLabel(st.mastery)}</div>${st.note?`<p class="small">${esc(st.note)}</p>`:''}<div class="actions"><button class="btn danger" onclick="deleteStudy('${st.id}')">حذف رکورد</button></div></div>`).join('')||'<div class="empty">هنوز مطالعه‌ای ثبت نشده است.</div>'
-}
-function deleteStudy(sid){if(!confirm('این رکورد و مرورهای وابسته به آن حذف شود؟'))return;db.studies=db.studies.filter(x=>x.id!==sid);db.reviews=db.reviews.filter(x=>x.studyId!==sid);save()}
-
+function renderHistory(){$('historyList').innerHTML=db.studies.map(st=>`<div class="subject"><div class="subject-top"><b>${esc(subject(st.subject)?.name||'درس حذف‌شده')}</b><span class="pill">${st.date}</span></div><div>${esc(st.topic||'بدون عنوان')} · صفحات ${fa(st.from)} تا ${fa(st.to)}</div><div class="small">مدت ${fa(st.duration)} دقیقه · تسلط ${masteryLabel(st.mastery)}</div>${st.note?`<p class="small">${esc(st.note)}</p>`:''}<button class="btn danger" onclick="deleteStudy('${st.id}')">حذف رکورد</button></div>`).join('')||'<div class="empty">مطالعه‌ای ثبت نشده است.</div>'}
+function deleteStudy(sid){if(!confirm('رکورد و مرورهای وابسته حذف شوند؟'))return;db.studies=db.studies.filter(x=>x.id!==sid);db.reviews=db.reviews.filter(r=>(r.studyIds||[r.studyId]).includes(sid) ? (r.studyIds=(r.studyIds||[r.studyId]).filter(x=>x!==sid),r.studyIds.length>0):true);save()}
 $('examForm').addEventListener('submit',e=>{e.preventDefault();db.exams.unshift({id:id(),name:$('examName').value,date:$('examDate').value,score:$('examScore').value,count:$('examCount').value,note:$('examNote').value});$('examForm').reset();$('examDate').value=today();save()});
-function renderExams(){$('examList').innerHTML=db.exams.map(x=>`<div class="subject"><b>${esc(x.name)}</b> · ${x.date}<p class="small">نمره: ${esc(x.score)} · تعداد سؤال: ${fa(x.count)}</p><p class="small">${esc(x.note)}</p><button class="btn danger" onclick="deleteExam('${x.id}')">حذف</button></div>`).join('')||'<div class="empty">آزمونی ثبت نشده است.</div>'}
-function deleteExam(eid){db.exams=db.exams.filter(x=>x.id!==eid);save()}
-
+function renderExams(){$('examList').innerHTML=db.exams.map(x=>`<div class="subject"><b>${esc(x.name)}</b> · ${x.date}<p class="small">نمره: ${esc(x.score)} · سؤال: ${fa(x.count)}</p><p class="small">${esc(x.note)}</p><button class="btn danger" onclick="deleteExam('${x.id}')">حذف</button></div>`).join('')||'<div class="empty">آزمونی ثبت نشده است.</div>'}function deleteExam(eid){db.exams=db.exams.filter(x=>x.id!==eid);save()}
 $('wordForm').addEventListener('submit',e=>{e.preventDefault();db.words.unshift({id:id(),term:$('wordTerm').value,meaning:$('wordMeaning').value,note:$('wordNote').value});$('wordForm').reset();save()});
-function renderWords(){$('wordList').innerHTML=db.words.map(w=>`<div class="subject"><b>${esc(w.term)}</b><p>${esc(w.meaning)}</p><div class="small">${esc(w.note)}</div><button class="btn danger" onclick="deleteWord('${w.id}')">حذف</button></div>`).join('')||'<div class="empty">هنوز واژه‌ای ثبت نکرده‌ای.</div>'}
-function deleteWord(wid){db.words=db.words.filter(x=>x.id!==wid);save()}
-
-function renderCalendar(){
-let html='<div class="grid">';
-for(let i=0;i<30;i++){const d=dateAdd(dateAdd(today(),-29),i),count=db.studies.filter(s=>s.date===d).length,reviews=db.reviews.filter(r=>r.date===d&&r.status==='done').length;html+=`<div class="subject"><b>${d.slice(5)}</b><div class="small">مطالعه: ${fa(count)}</div><div class="small">مرور: ${fa(reviews)}</div></div>`}
-$('calendarContent').innerHTML=html+'</div>'
-}
-function renderDashboard(){
-const list=active(),total=list.reduce((a,s)=>a+s.pages,0),read=list.reduce((a,s)=>a+stats(s).read,0);
-$('totalPages').textContent=fa(total);$('readPages').textContent=fa(read);$('leftPages').textContent=fa(Math.max(0,total-read));$('percent').textContent=fa(total?Math.round(read/total*100):0)+'٪';
-$('dashboardSubjects').innerHTML=list.map(s=>{const p=stats(s);return `<div class="subject"><div class="subject-top"><b>${esc(s.name)}</b><span class="pill">${fa(p.pct)}٪</span></div><div class="progress"><div style="width:${p.pct}%"></div></div><div class="small">${fa(p.read)} از ${fa(s.pages)} صفحه</div></div>`}).join('')||'<div class="empty">درسی وجود ندارد.</div>';
-const due=db.reviews.filter(r=>r.status==='pending'&&r.date<=today()).length;
-$('todayTasks').innerHTML=`<p>مرورهای سررسیدشده: <b>${fa(due)}</b></p><p>مطالعه‌های ثبت‌شده امروز: <b>${fa(db.studies.filter(s=>s.date===today()).length)}</b></p>`;
-$('recent').innerHTML=db.studies.slice(0,5).map(s=>`<div class="subject">${esc(subject(s.subject)?.name||'درس')} · ${s.date} · صفحات ${fa(s.from)} تا ${fa(s.to)}</div>`).join('')||'<div class="empty">هنوز فعالیتی ثبت نشده است.</div>'
-}
-function saveIntervals(){
-const values=$('intervalInput').value.split(',').map(x=>Number(x.trim()));
-if(!values.length||values.some(x=>!Number.isInteger(x)||x<1||x>365))return alert('فاصله‌ها را به شکل ۱،۳،۷ وارد کن.');
-db.intervals=[...new Set(values)].sort((a,b)=>a-b);save();alert('فاصله‌های مرور ذخیره شدند.')
-}
-function exportData(){
-const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-a.href=url;a.download='studyflow-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)
-}
-function importData(event){
-const file=event.target.files[0];if(!file)return;
-const reader=new FileReader();
-reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data.subjects||!data.studies||!data.reviews)throw Error();if(!confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟'))return;db={...fresh(),...data};db.subjects=db.subjects.map(s=>({...s,restDays:s.restDays||[],deadline:s.deadline||''}));save();alert('اطلاعات بازیابی شد.')}catch(e){alert('فایل معتبر نیست.')}};
-reader.readAsText(file)
-}
-function clearData(){
-if(!confirm('تمام اطلاعات پلنر پاک شود؟ این کار برگشت‌پذیر نیست.'))return;
-if(!confirm('مطمئنی؟ بهتر است قبلش پشتیبان بگیری.'))return;
-db=fresh();save()
-}
+function renderWords(){$('wordList').innerHTML=db.words.map(w=>`<div class="subject"><b>${esc(w.term)}</b><p>${esc(w.meaning)}</p><div class="small">${esc(w.note)}</div><button class="btn danger" onclick="deleteWord('${w.id}')">حذف</button></div>`).join('')||'<div class="empty">واژه‌ای ثبت نشده است.</div>'}function deleteWord(wid){db.words=db.words.filter(x=>x.id!==wid);save()}
+function moveCalendar(n){let d=new Date(db.calendarCursor+'T12:00:00');if($('calendarMode').value==='week')d.setDate(d.getDate()+n*7);else d.setMonth(d.getMonth()+n);db.calendarCursor=d.toISOString().slice(0,10);renderCalendar()}
+function calendarToday(){db.calendarCursor=today();db.selectedDate=today();renderCalendar()}
+function dayActivity(d){let studies=db.studies.filter(s=>s.date===d),reviews=db.reviews.filter(r=>r.date===d&&r.status==='pending'),plans=active().map(s=>({s,p:buildSchedule(s).map[d]||[]})).filter(x=>x.p.length);return {studies,reviews,plans}}
+function renderCalendar(){let cursor=new Date((db.calendarCursor||today())+'T12:00:00'),mode=$('calendarMode').value;let start,end,title;if(mode==='week'){let wd=(cursor.getDay()+1)%7;start=dateAdd(db.calendarCursor,-wd);end=dateAdd(start,6);title='هفته '+start+' تا '+end}else{let first=new Date(cursor.getFullYear(),cursor.getMonth(),1,12),last=new Date(cursor.getFullYear(),cursor.getMonth()+1,0,12),offset=(first.getDay()+1)%7;start=dateAdd(first.toISOString().slice(0,10),-offset);end=dateAdd(start,41);title=cursor.toLocaleDateString('fa-IR',{year:'numeric',month:'long'})}$('calendarTitle').textContent=title;let html=shortDays.map(x=>`<div class="week-day">${x}</div>`).join('');let count=mode==='week'?7:42;for(let i=0;i<count;i++){let d=dateAdd(start,i),dt=new Date(d+'T12:00:00'),inMonth=mode==='week'||dt.getMonth()===cursor.getMonth(),a=dayActivity(d),selected=db.selectedDate===d;html+=`<div class="cal-cell ${selected?'selected':''} ${d===today()?'today':''} ${inMonth?'':'out'}" onclick="selectCalendarDate('${d}')"><div class="cal-num">${fa(dt.getDate())}</div><div class="cal-dot">${a.plans.length?`برنامه: ${fa(a.plans.length)} درس`:''}<br>${a.studies.length?`مطالعه: ${fa(a.studies.length)} ثبت`:''}<br>${a.reviews.length?`مرور: ${fa(a.reviews.length)}`:''}</div></div>`}$('calendarContent').innerHTML=`<div class="calendar-grid">${html}</div>`;renderSelectedDate()}
+function selectCalendarDate(d){db.selectedDate=d;renderCalendar()}
+function renderSelectedDate(){let d=db.selectedDate||today(),a=dayActivity(d);$('selectedDateTitle').textContent='جزئیات '+dayNames[dayNumber(d)]+' '+d;let html='';if(a.plans.length)html+='<b>برنامه مطالعه</b>'+a.plans.map(x=>`<div class="schedule-subject"><b>${esc(x.s.name)}</b> · ${pageDescription(x.p)}<div class="actions"><button class="btn" onclick="quickStudy('${x.s.id}',${x.p[0]},${x.p[x.p.length-1]},'${d}')">ثبت مطالعه</button></div></div>`).join('');if(a.studies.length)html+='<b>مطالعه‌های ثبت‌شده</b>'+a.studies.map(x=>`<div class="subject">${esc(subject(x.subject)?.name||'درس')} · صفحات ${fa(x.from)} تا ${fa(x.to)} · ${esc(x.topic)}</div>`).join('');if(a.reviews.length)html+='<b>مرورهای سررسیدشده</b>'+a.reviews.map(x=>`<div class="subject">${esc(subject(x.subject)?.name||'درس')} · ${esc(x.topic||'مرور')}</div>`).join('');$('selectedDateContent').innerHTML=html||'<div class="empty">برای این روز فعالیت یا برنامه‌ای ثبت نشده است.</div>'}
+function renderDashboard(){let list=active(),total=list.reduce((a,s)=>a+s.pages,0),read=list.reduce((a,s)=>a+stats(s).read,0);$('totalPages').textContent=fa(total);$('readPages').textContent=fa(read);$('leftPages').textContent=fa(Math.max(0,total-read));$('percent').textContent=fa(total?Math.round(read/total*100):0)+'٪';$('dashboardSubjects').innerHTML=list.map(s=>{let p=stats(s);return `<div class="subject"><div class="subject-top"><b>${esc(s.name)}</b><span class="pill">${fa(p.pct)}٪</span></div><div class="progress"><div style="width:${p.pct}%"></div></div><div class="small">${fa(p.read)} از ${fa(s.pages)} صفحه</div></div>`}).join('')||'<div class="empty">درسی وجود ندارد.</div>';let due=db.reviews.filter(r=>r.status==='pending'&&r.date<=today()).length;$('todayTasks').innerHTML=`<p>مرورهای سررسیدشده: <b>${fa(due)}</b></p><p>ثبت‌های مطالعه امروز: <b>${fa(db.studies.filter(s=>s.date===today()).length)}</b></p>`;$('recent').innerHTML=db.studies.slice(0,5).map(s=>`<div class="subject">${esc(subject(s.subject)?.name||'درس')} · ${s.date} · صفحات ${fa(s.from)} تا ${fa(s.to)}</div>`).join('')||'<div class="empty">فعالیتی ثبت نشده است.</div>'}
+function saveIntervals(){let v=$('intervalInput').value.split(',').map(x=>+x.trim());if(!v.length||v.some(x=>!Number.isInteger(x)||x<1||x>365))return alert('فاصله‌ها را مثل ۱،۳،۷ وارد کن.');db.intervals=[...new Set(v)].sort((a,b)=>a-b);save();alert('ذخیره شد. فاصله‌های جدید برای مطالعه‌های بعدی اعمال می‌شوند.')}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='studyflow-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.subjects||!x.studies||!x.reviews)throw 0;if(!confirm('اطلاعات فعلی با پشتیبان جایگزین شود؟'))return;db={...fresh(),...x};db.subjects=db.subjects.map(s=>({...s,restDays:s.restDays||[],deadline:s.deadline||''}));save();alert('بازیابی شد.')}catch(_){alert('فایل معتبر نیست.')}};r.readAsText(f)}
+function clearData(){if(!confirm('همه اطلاعات پاک شود؟'))return;if(!confirm('این کار برگشت‌پذیر نیست. ادامه می‌دهی؟'))return;db=fresh();save()}
 function renderSettings(){$('intervalInput').value=db.intervals.join(',')}
-function render(){
-fillSelects();renderSubjects();renderPlanner();renderReviews();renderHistory();renderExams();renderWords();renderCalendar();renderDashboard()
-}
-$('studyDate').value=today();$('examDate').value=today();
-$('todayText').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-renderSettings();render();showPage('dashboard');
-</script>
-</body>
-</html>
+function render(){fillSelects();renderSubjects();renderPlanner();renderReviews();renderHistory();renderExams();renderWords();renderCalendar();renderDashboard();renderSession()}
+$('studyDate').value=today();$('examDate').value=today();$('scheduleStart').value=today();$('todayText').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});renderSettings();render();showPage('dashboard');
+// زمان جلسه فعال را هنگام باز بودن صفحه تازه می‌کنیم؛ جلسه در نیمه‌شب خودکار بسته نمی‌شود.
+setInterval(()=>{if(db.session?.active)renderSession()},60000);
+</script></body></html>
